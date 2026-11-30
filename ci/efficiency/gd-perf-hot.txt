@@ -1,0 +1,12 @@
+# Runtime scripts checked by gs-ci scripts/check-gd-perf.py (tools/gd_perf_lint.py).
+# One fnmatch glob per line over tracked paths. Baseline: ci/efficiency/gd-perf.tsv (shrink only).
+addons/gs_player_class/bridge/gs_player_class_apply.gd
+addons/gs_player_class/core/gs_player_class_catalogue.gd
+addons/gs_player_class/core/gs_player_class_def.gd
+addons/gs_player_class/core/gs_player_class_profiles.gd
+addons/gs_player_class/core/gs_player_class_rules.gd
+addons/gs_player_class/gs_player_class_plugin.gd
+addons/gs_player_class/runtime/gs_player_class_manager.gd
+
+# Run once or per event (specs, validation, parsing, serialization), not per frame:
+cold+: ^(from_.*|to_.*|describe.*|specs|cvar_specs|set_cvar|follow_cvars|validate.*|parse_.*|_parse_.*|serialize.*|deserialize.*|save.*|_save.*|open.*|close.*|start.*|stop.*|connect.*|disconnect.*)$
