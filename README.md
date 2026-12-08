@@ -4,12 +4,28 @@ Player classes (health, speed, loadout, abilities) as a small document a dedicat
 
 A class change is recorded and applied on the next spawn, so nobody changes health or weapons mid-fight. A dead player gets the change immediately.
 
-## Install
+## What it does
+
+| Feature | State |
+| --- | --- |
+| Class definition: health, armour, movement multipliers, mass, abilities, limits, entitlement (`GSPlayerClassDef`) | Works |
+| Presets: `single`, `team_shooter` (six classes), `asymmetric` | Works |
+| Rules for when a choice is made and lands: `standard`, `instant`, `competitive`, `fixed` | Works |
+| Per-team limits and a readable refusal (`request` returns an error) | Works |
+| Pending class that lands at the next spawn | Works |
+| Client mirror of current and pending class | Works |
+
+## Install / Getting started
 
 1. Copy `addons/gs_player_class/`, `addons/gs_player/` and `addons/gs_core/` into your project.
 2. Enable all three in *Project > Project Settings > Plugins*.
 
 Needs Godot 4.7 or newer.
+
+```bash
+git clone https://github.com/gamespice-platform/player-class
+cp -r player-class/addons/gs_player_class your-project/addons/   # then enable the plugin; copy gs_core too
+```
 
 ## Use
 
