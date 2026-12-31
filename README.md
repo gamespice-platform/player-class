@@ -2,6 +2,8 @@
 
 Player classes (health, speed, loadout, abilities) as a small document a dedicated server can check without loading any content.
 
+Requires Godot 4.7+.
+
 A class change is recorded and applied on the next spawn, so nobody changes health or weapons mid-fight. A dead player gets the change immediately.
 
 ## What it does
@@ -20,7 +22,7 @@ A class change is recorded and applied on the next spawn, so nobody changes heal
 1. Copy `addons/gs_player_class/`, `addons/gs_player/` and `addons/gs_core/` into your project.
 2. Enable all three in *Project > Project Settings > Plugins*.
 
-Needs Godot 4.7 or newer.
+Needs Godot 4.7+.
 
 ```bash
 git clone https://github.com/gamespice-platform/player-class
