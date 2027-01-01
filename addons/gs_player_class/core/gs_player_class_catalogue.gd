@@ -209,6 +209,7 @@ static func team_shooter() -> GSPlayerClassCatalogue:
 
 
 ## Two sides with different rosters, for an asymmetric mode.
+# hot-script: rules runs when a loadout or class is built, checked or changed. Per-tick work here: WRITE IT IN RUST.
 static func asymmetric(
 	attackers: StringName = &"attackers",
 	defenders: StringName = &"defenders"

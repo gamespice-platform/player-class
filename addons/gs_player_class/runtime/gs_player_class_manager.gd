@@ -346,6 +346,7 @@ func describe() -> String:
 
 # --- Mirroring --------------------------------------------------------------
 
+# hot-script: rules runs when a loadout or class is built, checked or changed. Per-tick work here: WRITE IT IN RUST.
 func to_wire() -> Dictionary:
 	var rows: Dictionary = {}
 

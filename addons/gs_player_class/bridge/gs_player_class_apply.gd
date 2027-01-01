@@ -118,6 +118,7 @@ static func _copy(from: Object, to: Object, from_field: String, to_field: String
 	return 1
 
 
+# hot-script: rules runs when a loadout or class is built, checked or changed. Per-tick work here: WRITE IT IN RUST.
 static func _scale(
 	def: Object, scale_field: String, source: Object, to: Object, field: String
 ) -> int:

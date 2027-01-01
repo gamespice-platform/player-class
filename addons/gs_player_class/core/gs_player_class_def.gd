@@ -140,6 +140,7 @@ const INHERITING: Array[String] = [
 @export var attributes: Dictionary = {}
 
 
+# hot-script: rules runs when a loadout or class is built, checked or changed. Per-tick work here: WRITE IT IN RUST.
 static func make(
 	p_id: StringName,
 	p_health: float = 100.0,
