@@ -257,6 +257,7 @@ func cancel_pending(key: String) -> void:
 
 
 ## Called when somebody changes side.
+# hot-script: rules a player changing side.
 func note_team_changed(key: String) -> void:
 	if not authoritative or not _current.has(key):
 		return
@@ -269,10 +270,17 @@ func note_team_changed(key: String) -> void:
 	var def := def_of(key)
 	var team := _team(key)
 
-	if def != null and def.allows_team(team):
+	if def != null and def.allows_team(team) and _has_room(key, def, team):
 		return
 
 	var fallback := catalogue.fallback_for(team)
+
+	if fallback != null and not _has_room(key, fallback, team):
+		# The default is full too: take the first class that still has a place.
+		var open_classes := catalogue.classes.filter(func(c: GSPlayerClassDef) -> bool:
+			return c != null and c.selectable and c.allows_team(team) and _has_room(key, c, team))
+		if not open_classes.is_empty():
+			fallback = open_classes[0]
 
 	if fallback != null:
 		var _res := force(key, fallback.id)
@@ -404,18 +412,26 @@ func _refusal(key: String, class_id: StringName) -> String:
 		):
 			return "You do not have %s." % def.display_name
 
-	if rules.enforce_limits and def.limit_per_team > 0:
-		var taken := count_on_team(team, class_id)
-
-		# Already being it does not count against the limit: re-requesting your own
-		# class must not be refused because you are occupying the slot.
-		if _current.get(key, &"") == class_id:
-			taken -= 1
-
-		if taken >= def.limit_per_team:
-			return "Your side already has %d %s." % [def.limit_per_team, def.display_name]
+	if not _has_room(key, def, team):
+		return "Your side already has %d %s." % [def.limit_per_team, def.display_name]
 
 	return ""
+
+
+## Whether [param team] has a place in [param def] for [param key].
+# hot-script: rules a class request or a change of side.
+func _has_room(key: String, def: GSPlayerClassDef, team: StringName) -> bool:
+	if not rules.enforce_limits or def.limit_per_team <= 0:
+		return true
+
+	var taken := count_on_team(team, def.id)
+
+	# Already being it does not count against the limit: re-requesting your own
+	# class must not be refused because you are occupying the slot.
+	if _current.get(key, &"") == def.id:
+		taken -= 1
+
+	return taken < def.limit_per_team
 
 
 func _team(key: String) -> StringName:

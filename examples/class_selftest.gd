@@ -11,7 +11,7 @@ extends Node
 ## [/codeblock]
 
 const SECTIONS := 9
-const CHECKS := 162
+const CHECKS := 163
 
 var _passed := 0
 var _failed := 0
@@ -489,6 +489,8 @@ func _test_teams_and_mirror() -> void:
 		"and changing side moves them off a class the new side cannot be — a class you "
 		+ "are silently not allowed to be is worse than an honest reassignment"
 	)
+
+	TeamChangeChecks.run(self)
 
 	var keep := _manager(asym)
 	keep.rules.clear_on_team_change = false
