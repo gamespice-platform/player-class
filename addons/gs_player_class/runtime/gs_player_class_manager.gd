@@ -256,6 +256,7 @@ func cancel_pending(key: String) -> void:
 
 
 ## Called when somebody changes side.
+# hot-script: rules a player changing side.
 func note_team_changed(key: String) -> void:
 	if not authoritative or not _current.has(key):
 		return
@@ -275,11 +276,10 @@ func note_team_changed(key: String) -> void:
 
 	if fallback != null and not _has_room(key, fallback, team):
 		# The default is full too: take the first class that still has a place.
-		for other in catalogue.classes:
-			if other != null and other.selectable and other.allows_team(team) \
-					and _has_room(key, other, team):
-				fallback = other
-				break
+		var open_classes := catalogue.classes.filter(func(c: GSPlayerClassDef) -> bool:
+			return c != null and c.selectable and c.allows_team(team) and _has_room(key, c, team))
+		if not open_classes.is_empty():
+			fallback = open_classes[0]
 
 	if fallback != null:
 		var _res := force(key, fallback.id)
@@ -417,6 +417,7 @@ func _refusal(key: String, class_id: StringName) -> String:
 
 
 ## Whether [param team] has a place in [param def] for [param key].
+# hot-script: rules a class request or a change of side.
 func _has_room(key: String, def: GSPlayerClassDef, team: StringName) -> bool:
 	if not rules.enforce_limits or def.limit_per_team <= 0:
 		return true

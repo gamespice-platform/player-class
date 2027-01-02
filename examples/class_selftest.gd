@@ -490,19 +490,7 @@ func _test_teams_and_mirror() -> void:
 		+ "are silently not allowed to be is worse than an honest reassignment"
 	)
 
-	var crowded := _manager(null, GSPlayerClassRules.new())
-	_teams["sam"] = "red"
-	_teams["tim"] = "red"
-	_teams["uma"] = "blue"
-	for key in ["sam", "tim", "uma"]:
-		var _s := crowded.force(key, &"sniper")
-	_teams["uma"] = "red"
-	crowded.note_team_changed("uma")
-	_check(
-		crowded.class_of("uma") != &"sniper"
-		and crowded.count_on_team(&"red", &"sniper") == 2,
-		"changing to a side whose class is full moves them off it"
-	)
+	TeamChangeChecks.run(self)
 
 	var keep := _manager(asym)
 	keep.rules.clear_on_team_change = false
