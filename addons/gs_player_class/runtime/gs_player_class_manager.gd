@@ -130,11 +130,7 @@ func def_of(key: String) -> GSPlayerClassDef:
 
 # hot-script: rules runs at load, on an event or for tools. Per-tick work here: WRITE IT IN RUST.
 func keys() -> PackedStringArray:
-	var out := PackedStringArray()
-
-	for key: Variant in _current.keys():
-		out.append(String(key))
-
+	var out := PackedStringArray(_current.keys())
 	out.sort()
 	return out
 
